@@ -2,15 +2,34 @@
 
 HUD nativo para macOS (proyecto de la colección **TheCastle’s GamingHub**).
 
-Objetivo: un overlay/HUD ligero para juegos (especialmente Wine/DXVK/NVK→Metal) con métricas tipo FPS/frametime y diagnóstico, sin depender de MangoHud (que es Linux-first).
+Objetivo: un overlay/HUD ligero para juegos en macOS (especialmente rutas Wine/DXVK/NVK→Metal) con métricas básicas visibles.
 
-## Estado
-Bootstrap inicial del repo. Implementación pendiente.
+## Estado (v0.1)
 
-## Dirección técnica (planeada)
-- Opción A (rápida): integrar `MTL_HUD_ENABLED` + `DXVK_HUD`/logs y mostrar panel propio.
-- Opción B (nativa): overlay macOS (Metal/Quartz) con métricas de proceso + frame pacing; GPU metrics según lo que exponga NullMoth/NVMTL/IOKit.
+Implementado como app macOS (SwiftUI/AppKit) con panel flotante:
+- **FPS / frame time (ms)**: medidos por el loop de render del HUD (útil como overlay vivo; no engancha todavía al pipeline interno del juego).
+- **CPU % / RAM MB**: del proceso del HUD.
+- **GPU**: N/D por ahora (pendiente integración Metal/NVMTL/IOKit/NullMoth).
+- Hotkey **F8** para mostrar/ocultar. Menú de barra para salir.
 
-## Relación
-- Hub: https://github.com/TheCastleDev/TheCastlesGamingHub
-- Runtime: https://github.com/TheCastleDev/MacProt
+> No es un port de MangoHud. MangoHud es Linux-first; aquí la idea es hacerlo nativo para macOS/TheCastle.
+
+## Compilar
+
+```bash
+./build.sh           # build/TheCastleHUD.app + build/thecastlehud
+./build.sh --install # instala en /Applications
+```
+
+## Uso
+
+```bash
+open ./build/TheCastleHUD.app
+./build/thecastlehud status
+```
+
+## Limitaciones honestas
+
+- No promete FPS del juego ni métricas GPU reales todavía.
+- No inyecta en DXVK/Metal; es un overlay independiente.
+- Para métricas reales de juego/GPU hay que integrar contadores (MTL HUD/Metal performance counters/DXVK HUD/logs/NVMTL) en siguientes versiones.
